@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dining table layout planner · Free chair models and GLB export · Horrd</title>
+  <meta name="description" content="Choose one of 20 free 3D chairs, adjust the table size and gaps, then download the layout as a CC0 GLB scene for Blender or Three.js.">
+  <link rel="canonical" href="https://horrd.com/packs/cc0-chairs/planner/">
+  <meta property="og:title" content="Dining table layout planner · Horrd">
+  <meta property="og:description" content="Try 20 measured 3D chair models and export a complete CC0 scene.">
+  <meta property="og:image" content="https://horrd.com/packs/cc0-chairs/planner/cafe.jpg">
+  <meta property="og:image:alt" content="Six red café chairs around a pale rectangular table, rendered in Blender">
+  <meta property="og:url" content="https://horrd.com/packs/cc0-chairs/planner/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="stylesheet" href="./ui.css">
+  <script type="module" src="./ui.mjs"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dining table layout planner","url":"https://horrd.com/packs/cc0-chairs/planner/","applicationCategory":"DesignApplication","operatingSystem":"Web browser","description":"Arrange measured 3D chairs along a rectangular table and export the scene in GLB or the layout in JSON.","image":"https://horrd.com/packs/cc0-chairs/planner/cafe.jpg","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Horrd","url":"https://horrd.com/"}}</script>
+</head>
+<body>
+  <header><nav>
+    <a class="brand" href="https://horrd.com/">horrd</a>
+    <a href="https://horrd.com/packs/cc0-chairs/">All 20 chairs</a>
+    <a href="https://github.com/naurunnahansa/horrd-chairs">GitHub ↗</a>
+  </nav></header>
+  <main>
+    <h1>Dining table layout planner</h1>
+    <p class="intro">Try a chair, adjust the gaps and export a free 3D scene for Blender or Three.js.</p>
+    <noscript><p>Enable JavaScript for the planner. You can still download the example or use the models offline.</p></noscript>
+    <p id="load" role="status">Loading the chair measurements…</p>
+    <section id="tool" aria-label="Chair layout" hidden>
+      <div class="drawing">
+        <div class="legend"><span>Top view</span><button id="share" type="button">Copy layout link</button></div>
+        <svg id="drawing" role="img" aria-label="Dining table plan" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="numbers" role="status">
+          <div><b id="total"></b><span>Chairs</span></div>
+          <div><b id="sides"></b><span>Per row</span></div>
+          <div><b id="span"></b><span>Layout size (mm)</span></div>
+        </div>
+        <p id="notice"></p>
+      </div>
+      <form id="controls">
+        <div class="setting"><h2>Scene settings</h2><button id="reset" type="reset">Reset</button></div>
+        <label for="model">Chair model</label>
+        <select id="model" name="chair"></select>
+        <div class="spec"><span id="chair-size"></span><a id="detail" href="https://horrd.com/packs/cc0-chairs/">View chair ↗</a></div>
+        <div class="fields">
+          <label>Table length <span>(mm)</span><input type="number" id="length" name="length" min="600" max="4200" step="1" value="1600" required inputmode="numeric"></label>
+          <label>Table depth <span>(mm)</span><input type="number" id="depth" name="depth" min="400" max="1800" step="1" value="850" required inputmode="numeric"></label>
+          <label>Chair gap <span>(mm)</span><input type="number" id="gap" name="gap" min="0" max="500" step="1" value="80" required inputmode="numeric"></label>
+          <label>From table <span>(mm)</span><input type="number" id="offset" name="offset" min="0" max="600" step="1" value="50" required inputmode="numeric"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="ends" id="ends"> Add a chair at each end</label>
+        <div class="actions">
+          <button type="button" class="build" id="build">Build GLB</button>
+          <a class="build" id="save" hidden>Save GLB</a>
+          <a class="json" id="json" download="chair-layout.json">Save JSON</a>
+        </div>
+        <p id="message" role="status"></p>
+        <p class="hint" id="hint">The preview is free. Building the scene loads one model and counts against your daily download allowance.</p>
+      </form>
+    </section>
+    <section class="example">
+      <img src="./cafe.jpg" alt="A Blender render of six folding red café chairs and a rectangular maple table." width="1440" height="840" loading="lazy">
+      <div>
+        <h2>Six café chairs at a 1.6 m table</h2>
+        <p>Three 440 mm café chairs with two 80 mm gaps take up 1,480 mm. That leaves 60 mm at each end of a 1,600 mm row. Try the wider Cove model and the same row holds two chairs.</p>
+        <p><a href="https://github.com/naurunnahansa/horrd-chairs/raw/refs/heads/main/sample/cafe.glb">Download the sample GLB</a> · <a href="https://github.com/naurunnahansa/horrd-chairs/releases/tag/v1.0.0">Get all 20 models</a></p>
+      </div>
+    </section>
+    <section class="notes">
+      <div><h2>How the plan works</h2>
+        <p>Each row is centred along the table length. Chair gap measures the distance between neighbouring model bounds. From table sets the distance from the nearest chair edge to the tabletop in plan view. Each end gets one chair if its width fits the table depth.</p>
+        <p>The planner measures static 3D models. It leaves chairs outside the table and makes no allowance for people, movement or reclining. Use it for arranging a scene.</p>
+      </div>
+      <div><h2>Use the scene</h2>
+        <p>Build the GLB, then save it. In Blender choose File → Import → glTF 2.0 and leave scale at 1. The table is 750 mm high. The file shares chair geometry and textures between seats. It needs no separate image files.</p>
+        <p>For scripts and agents, save the layout JSON with its dimensions and seat coordinates. The <a href="https://github.com/naurunnahansa/horrd-chairs#build-offline">offline example</a> rebuilds it with one GLB.</p>
+      </div>
+    </section>
+    <footer>Models and generated scenes are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Credit is optional. AI-assisted modeling and code. <a href="https://horrd.com/models/furniture/">Browse more furniture</a>.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+# Horrd Chairs
+
+Arrange 20 CC0 chair designs around a table and export a self-contained glTF 2.0 scene. The layout engine and GLB writer run in a browser or in Node.js, with no package dependencies.
+
+[Try the layout planner](https://horrd.com/packs/cc0-chairs/planner/) · [Download all 20 chairs](https://github.com/naurunnahansa/horrd-chairs/releases/tag/v1.0.0) · [Individual Blender sources](https://horrd.com/packs/cc0-chairs/)
+
+![Blender render of six red folding café chairs and the example table](docs/cafe.jpg)
+
+## Start with the example
+
+Import [sample/cafe.glb](sample/cafe.glb) into Blender using File → Import → glTF 2.0. Leave scale at 1. You can also load it directly with Three.js GLTFLoader. The scene uses metres, a 750 mm table height and shared chair meshes and textures.
+
+The [example plan](sample/cafe.json) places three folding chairs on each long side. Each chair is 440 mm wide. With two 80 mm gaps, one row uses 1,480 mm of a 1,600 mm edge, leaving 60 mm at either end. Each chair stays 50 mm outside the tabletop footprint.
+
+## Build offline
+
+Use Node.js 22 or newer. Download the [GLB bundle](https://github.com/naurunnahansa/horrd-chairs/releases/download/v1.0.0/horrd-chairs.zip) and extract it into a folder named `pack`. You can also use just the [folding café model](https://horrd.com/asset/universal-home-502-collection16-cc0) in place of the file below.
+
+```sh
+node build.mjs sample/cafe.json pack/models/folding-cafe.glb my-table.glb
+node --test test/layout.test.mjs
+```
+
+Save JSON from the planner or make a small input file of your own. Choose a slug and matching file from [manifest.json](manifest.json).
+
+```json
+{
+  "version": 1,
+  "chair": "cove-walnut",
+  "settings": {
+    "length": 1800,
+    "depth": 900,
+    "gap": 80,
+    "offset": 50,
+    "ends": true
+  }
+}
+```
+
+Save this as `cove.json`, then run `node build.mjs cove.json pack/models/cove-walnut.glb cove.glb`. The result has two chairs in each row and one at each end.
+
+The command recalculates seat positions from the settings, checks the source file digest and writes a new GLB. It reads only local files and refuses to overwrite an existing output. The hosted interface uses Horrd's quota and model routes for browser exports. If you serve `src/` locally, previews and JSON exports work offline. Use the command above to export GLBs locally.
+
+## Layout rules
+
+| Setting | Range | Meaning |
+| --- | --- | --- |
+| length | 600–4,200 mm | Table edge along the two rows |
+| depth | 400–1,800 mm | Width available for an end chair |
+| gap | 0–500 mm | Space between neighbouring chair bounds |
+| offset | 0–600 mm | Space from tabletop edge to nearest chair bound |
+| ends | true or false | Add one chair at each end when its width fits |
+
+Rows are centred. Positions use the midpoint of each chair's measured footprint. In the plan, +X points right and +Y points up. A chair at yaw zero faces down. GLB output is Y-up. Model dimensions describe a static pose. Check moving parts, people and circulation separately.
+
+## The collection
+
+![Twenty chairs from the pack, arranged in the order used in the manifest](docs/chairs.jpg)
+
+The ZIP includes individual GLBs, perspective previews, transparent plan views, measurements, per-model notices and a comparison sheet. Each chair fills its own cell in the sheet. Use the measurements to compare sizes.
+
+The release GLBs and 20 generated layouts passed Khronos glTF Validator without errors or warnings. We checked all 148 seat positions in Blender 5.3.1. The Harbour copy has 43 corrected tangent vectors. Its geometry and size are unchanged.
+
+To reproduce the sample picture with Blender installed, run the following from the project root.
+
+```sh
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python sample/render.py -- my-cafe.jpg
+```
+
+## Licensing
+
+The chair models, example scene, plan data, generated layouts and renders are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional. The code uses the [MIT License](LICENSE). The models and this example were made with AI assistance. Blender and other external tools retain their own licenses.

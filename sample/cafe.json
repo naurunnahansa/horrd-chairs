@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "chair": "folding-cafe",
+  "settings": {
+    "length": 1600,
+    "depth": 850,
+    "gap": 80,
+    "offset": 50,
+    "ends": false
+  },
+  "perRow": 3,
+  "used": 1480,
+  "margin": 60,
+  "hasEnds": false,
+  "size": [
+    1600,
+    2007.28
+  ],
+  "coordinates": "Millimetres, table centred at (0,0), +X right, +Y up. Yaw in degrees counterclockwise from facing down.",
+  "seats": [
+    {
+      "x": -520,
+      "y": 739.32,
+      "yaw": 0
+    },
+    {
+      "x": 0,
+      "y": 739.32,
+      "yaw": 0
+    },
+    {
+      "x": 520,
+      "y": 739.32,
+      "yaw": 0
+    },
+    {
+      "x": -520,
+      "y": -739.32,
+      "yaw": 180
+    },
+    {
+      "x": 0,
+      "y": -739.32,
+      "yaw": 180
+    },
+    {
+      "x": 520,
+      "y": -739.32,
+      "yaw": 180
+    }
+  ]
+}
