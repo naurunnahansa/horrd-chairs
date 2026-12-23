@@ -1,0 +1,7 @@
+chairs,variant,bytes,meshes,mesh_nodes,images,triangles
+1,linked,2479152,128,128,2,56868
+1,independent,2479152,128,128,2,56868
+6,linked,2572512,128,768,2,341208
+6,independent,10382992,768,768,2,341208
+30,linked,3023864,128,3840,2,1706040
+30,independent,48346784,3840,3840,2,1706040

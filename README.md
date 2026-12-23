@@ -67,6 +67,24 @@ To reproduce the sample picture with Blender installed, run the following from t
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python sample/render.py -- my-cafe.jpg
 ```
 
+## How much does repeating a chair cost?
+
+We measured a separate Blender 5.3.1 export test with the folding café chair. These measurements describe Blender’s exporter. The planner uses its own GLB writer.
+
+| Chairs | Linked mesh bytes | Independent mesh bytes | Total placed triangles |
+| ---: | ---: | ---: | ---: |
+| 1 | 2,479,152 | 2,479,152 | 56,868 |
+| 6 | 2,572,512 | 10,382,992 | 341,208 |
+| 30 | 3,023,864 | 48,346,784 | 1,706,040 |
+
+Extract `models/folding-cafe.glb` from the [v1.0.0 release](https://github.com/naurunnahansa/horrd-chairs/releases/tag/v1.0.0) into the same relative path in this checkout. Run the [test script](benchmark/experiment.py) from the project root.
+
+```sh
+blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P benchmark/experiment.py -- models/folding-cafe.glb
+```
+
+Compare the lines starting with `RESULT` against [the CSV](benchmark/results.csv) or [explore the measurements](https://horrd.com/guides/blender-linked-duplicates/). The script checks the input digest and places the exports in a temporary directory. We used AI assistance for this test and write-up.
+
 ## Licensing
 
 The chair models, example scene, plan data, generated layouts and renders are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional. The code uses the [MIT License](LICENSE). The models and this example were made with AI assistance. Blender and other external tools retain their own licenses.
