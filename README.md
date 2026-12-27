@@ -163,6 +163,26 @@ JS
 
 To add a side table or planter, check its dimensions in the [CC0 model directory](https://horrd.com/models/) and reserve its footprint before rerunning the calculation.
 
+## Which patio chairs fit a 30 MB scene budget?
+
+For four seats, two [agaves](https://horrd.com/asset/universal-home-955-collection38-cc0) and a [Dutch oven](https://horrd.com/asset/universal-home-361-collection9-cc0), the folding café chair is the only one of the six dining designs that fits within **30 MB and 450,000 triangles**. The Cove chair uses less geometry but takes more data to download.
+
+| Four identical chairs plus three props | Unique GLB bytes | Placed triangles |
+| --- | ---: | ---: |
+| Folding café | 15,240,628 | 446,008 |
+| Cove walnut | 32,870,504 | 371,048 |
+
+Run the [offline comparison](benchmark/patio.mjs) from this checkout with Node.js 22 or newer. Change the seat count, decimal MB limit and triangle limit to compare all six designs.
+
+```sh
+node benchmark/patio.mjs 4 30 450000
+node benchmark/patio.mjs 2 33 300000
+```
+
+Count each GLB once when you reuse its mesh. Count every placement when estimating geometry at full detail. Two fewer Cove chairs save 76,256 triangles and leave the download unchanged. Allow extra room for a table and surroundings. This calculation covers the props alone and does not estimate GPU memory.
+
+The [catalog measurements](https://horrd.com/models/data/) use individual GLBs at revision `04e9f2b4`. If you use the compact [garden](https://horrd.com/models/garden/) or realtime [cookware](https://horrd.com/packs/cc0-cookware/) editions, use their own measurements instead.
+
 ## How much does repeating a chair cost?
 
 We measured a separate Blender 5.3.1 export test with the folding café chair. These measurements describe Blender’s exporter. The planner uses its own GLB writer.
