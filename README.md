@@ -14,6 +14,27 @@ The [example plan](sample/cafe.json) places three folding chairs on each long si
 
 [Compare all six dining chair designs at the same table](docs/six-chairs.md). See which fit three per side, how much room end seats add and how many triangles each layout uses.
 
+## Can three different chairs fit along a 1.6 m table?
+
+With 80 mm between chairs and at least 20 mm left at each end, **one combination** of the 20 designs fits. For a centred row in Blender or Three.js, take the middle of the table edge as X = 0 and place the centres of the chair footprints at these positions.
+
+| Chair | Width (mm) | Centre X (mm) |
+| --- | ---: | ---: |
+| [Cane cantilever](https://horrd.com/asset/universal-s08-cane-cc0) | 464 | −544.7 |
+| [Blue shell dining](https://horrd.com/asset/universal-home-516-collection16-cc0) | 489.4 | 12 |
+| [Folding café](https://horrd.com/asset/universal-home-502-collection16-cc0) | 440 | 556.7 |
+
+The chairs and gaps span 1,553.4 mm, leaving 23.3 mm per end. With no minimum end space, two more combinations fit. Both use the [canvas director’s chair](https://horrd.com/asset/universal-home-503-collection16-cc0).
+
+Run the [row calculator](benchmark/row.mjs) with Node.js 22 or newer. Arguments are edge length, gap between neighbours and minimum space at each end, all in millimetres.
+
+```sh
+node benchmark/row.mjs 1600 80 20
+node benchmark/row.mjs 1600 80 0
+```
+
+The script checks each of 1,140 distinct trios once using the [pack measurements](https://horrd.com/packs/cc0-chairs/chairs.json). It returns positions and model links without downloading geometry. Divide the positions by 1,000 for a scene in metres. This checks static width only. Check table legs, seat heights and space to move separately.
+
 ## Which dining chairs fit a drop-leaf table?
 
 Use the [CC0 drop-leaf table](https://horrd.com/asset/universal-home-521-collection17-cc0) as a footprint reference. Its model measures 1,249 × 820 × 740 mm. For a 2,400 × 2,000 mm patch of floor and a budget of 500,000 placed chair triangles, two of the six dining designs fit six seats.
