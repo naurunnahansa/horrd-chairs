@@ -12,6 +12,8 @@ Import [sample/cafe.glb](sample/cafe.glb) into Blender using File → Import →
 
 The [example plan](sample/cafe.json) places three folding chairs on each long side. Each chair is 440 mm wide. With two 80 mm gaps, one row uses 1,480 mm of a 1,600 mm edge, leaving 60 mm at either end. Each chair stays 50 mm outside the tabletop footprint.
 
+[Compare all six dining chair designs at the same table](docs/six-chairs.md). See which fit three per side, how much room end seats add and how many triangles each layout uses.
+
 ## Build offline
 
 Use Node.js 22 or newer. Download the [GLB bundle](https://github.com/naurunnahansa/horrd-chairs/releases/download/v1.0.0/horrd-chairs.zip) and extract it into a folder named `pack`. You can also use just the [folding café model](https://horrd.com/asset/universal-home-502-collection16-cc0) in place of the file below.
