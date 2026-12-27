@@ -91,6 +91,22 @@ To reproduce the sample picture with Blender installed, run the following from t
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python sample/render.py -- my-cafe.jpg
 ```
 
+## Can four different CC0 chairs fit in 30 MB?
+
+Suppose a web furniture picker loads one GLB from each category at startup. You have 30 MB for the four files and 250,000 triangles for one instance of each chair. Only one of the 432 combinations fits both limits.
+
+| Individual model | GLB bytes | Triangles |
+| --- | ---: | ---: |
+| [Oak kneeling chair](https://horrd.com/asset/universal-home-510-collection16-cc0) | 11,731,728 | 53,480 |
+| [Folding café chair](https://horrd.com/asset/universal-home-502-collection16-cc0) | 3,233,376 | 56,868 |
+| [Petal velvet lounge chair](https://horrd.com/asset/universal-s10-petal-cc0) | 3,828,784 | 40,736 |
+| [Larkspur rocking chair](https://horrd.com/asset/universal-s06-larkspur-cc0) | 9,738,360 | 74,238 |
+| **Total** | **28,532,248** | **225,322** |
+
+Choosing the smallest file in each category gives 24,227,560 bytes but 289,786 triangles. The difference comes down to the desk chair. Switching from the Pivot to the oak kneeling chair costs 4,304,688 extra bytes and saves 64,464 triangles.
+
+Run `node benchmark/mixed.mjs 30 250000` from this repository to change the limits. The [comparison script](benchmark/mixed.mjs) reads the [pack manifest](manifest.json) offline and lists the matches in order of file size. It checks six dining chairs, three desk and studio chairs, eight lounge chairs and three rocking and deck chairs. MB means 1,000,000 bytes. These figures cover the GLB files alone. Measure GPU memory and frame time separately on your target device.
+
 ## Which office chair fits a 1.36 m deep desk area?
 
 Only the [Campaign desk](https://horrd.com/asset/universal-home-539-collection17-cc0) with the [Pivot swivel chair](https://horrd.com/asset/universal-s07-pivot-cc0) fits this example. The pair leaves about 12 mm. Switching to the [oak kneeling chair](https://horrd.com/asset/universal-home-510-collection16-cc0) saves 125 mm of chair width but takes another 31 mm of depth.
