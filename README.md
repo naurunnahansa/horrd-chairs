@@ -67,6 +67,46 @@ To reproduce the sample picture with Blender installed, run the following from t
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python sample/render.py -- my-cafe.jpg
 ```
 
+## Will two chairs fit on a small balcony?
+
+For a balcony scene, reserve a 1,500 × 1,000 mm rectangle for two identical chairs facing the same way. Leave 120 mm between their bounding boxes and allow 150,000 triangles for the pair. Four of the 20 designs fit those limits in their exported pose.
+
+| Model | Width left across the row | Depth left | Triangles for two | One GLB (MB) |
+| --- | ---: | ---: | ---: | ---: |
+| Folding café chair | 500 mm | 471.36 mm | 113,736 | 3.23 |
+| Oak kneeling chair | 276.38 mm | 289.80 mm | 106,960 | 11.73 |
+| Harbour deck chair | 74 mm | 30.02 mm | 124,168 | 13.19 |
+| Cove walnut dining chair | 231.20 mm | 499.12 mm | 76,256 | 20.86 |
+
+The folding chair has the smallest download. The Cove pair uses the fewest triangles. For a reclined silhouette, the [striped canvas Harbour deck chair](https://horrd.com/asset/universal-s09-harbour-r2-cc0) just fits. Each chair is 653 mm wide, so the pair occupies 2 × 653 + 120 = 1,426 mm. Centre the row to leave 37 mm on each side. The remaining depth is only 30.02 mm. Allow separate space for people, doors and movement.
+
+Run this from the repository root to try another footprint without downloading any models. The script reads dimensions in millimetres and counts one GLB transfer if you load the file once and reuse it. Both copies still contribute triangles to the scene.
+
+```sh
+node <<'JS'
+const { models } = require('./manifest.json')
+const width = 1500, depth = 1000, gap = 120, triangleLimit = 150000
+const rows = []
+for (const model of models) {
+  const [w, d] = model.dimensionsMm
+  const spareWidth = width - 2 * w - gap
+  const spareDepth = depth - d
+  const triangles = 2 * model.triangles
+  if (spareWidth < 0 || spareDepth < 0 || triangles > triangleLimit) continue
+  rows.push({
+    chair: model.slug,
+    widthLeftMm: spareWidth.toFixed(2),
+    depthLeftMm: spareDepth.toFixed(2),
+    triangles,
+    glbMB: (model.bytes / 1e6).toFixed(2)
+  })
+}
+console.table(rows.sort((a, b) => a.glbMB - b.glbMB))
+JS
+```
+
+To add a side table or planter, check its dimensions in the [CC0 model directory](https://horrd.com/models/) and reserve its footprint before rerunning the calculation.
+
 ## How much does repeating a chair cost?
 
 We measured a separate Blender 5.3.1 export test with the folding café chair. These measurements describe Blender’s exporter. The planner uses its own GLB writer.
