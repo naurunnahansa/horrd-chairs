@@ -14,6 +14,28 @@ The [example plan](sample/cafe.json) places three folding chairs on each long si
 
 [Compare all six dining chair designs at the same table](docs/six-chairs.md). See which fit three per side, how much room end seats add and how many triangles each layout uses.
 
+## Which dining chairs fit a drop-leaf table?
+
+Use the [CC0 drop-leaf table](https://horrd.com/asset/universal-home-521-collection17-cc0) as a footprint reference. Its model measures 1,249 × 820 × 740 mm. For a 2,400 × 2,000 mm patch of floor and a budget of 500,000 placed chair triangles, two of the six dining designs fit six seats.
+
+| Open the plan | Footprint in mm | Chair triangles |
+| --- | ---: | ---: |
+| [Cove walnut](https://horrd.com/packs/cc0-chairs/planner/#chair=cove-walnut&length=1249&depth=820&gap=80&offset=50&ends=true) | 2,350.76 × 1,921.76 | 228,768 |
+| [Windsor](https://horrd.com/packs/cc0-chairs/planner/#chair=windsor&length=1249&depth=820&gap=80&offset=50&ends=true) | 2,317.26 × 1,888.26 | 450,240 |
+
+Cove saves 221,472 triangles. Windsor saves 33.5 mm in both directions. The folding café layout misses the long edge by just 6.28 mm with end chairs. Remove the two end chairs to keep four seats.
+
+Run the [offline comparison](compare.mjs) with Node.js 22 or newer. Pass floor width, floor depth and the chair triangle budget. Append the table length and depth to try another table. All distances are in millimetres.
+
+```sh
+node compare.mjs 2400 2000 500000
+node compare.mjs 2400 2000 500000 1600 850
+```
+
+The calculator fills both long sides with an 80 mm gap and a 50 mm offset, then checks each layout with and without end chairs. Results prioritize seat count, then fewer triangles. If `rotate` is true, turn the whole plan 90° in your scene. An empty array means none of those full-row layouts fit.
+
+The planner exports its own rectangular table. For the drop-leaf design, replace that placeholder in your editor and check the legs and leaf supports. The bounds describe a static scene with no allowance for pulling out chairs or walking past. Budget separately for the table mesh.
+
 ## Build offline
 
 Use Node.js 22 or newer. Download the [GLB bundle](https://github.com/naurunnahansa/horrd-chairs/releases/download/v1.0.0/horrd-chairs.zip) and extract it into a folder named `pack`. You can also use just the [folding café model](https://horrd.com/asset/universal-home-502-collection16-cc0) in place of the file below.
