@@ -69,6 +69,38 @@ To reproduce the sample picture with Blender installed, run the following from t
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python sample/render.py -- my-cafe.jpg
 ```
 
+## Which office chair fits a 1.36 m deep desk area?
+
+Only the [Campaign desk](https://horrd.com/asset/universal-home-539-collection17-cc0) with the [Pivot swivel chair](https://horrd.com/asset/universal-s07-pivot-cc0) fits this example. The pair leaves about 12 mm. Switching to the [oak kneeling chair](https://horrd.com/asset/universal-home-510-collection16-cc0) saves 125 mm of chair width but takes another 31 mm of depth.
+
+For a static scene, centre the chair in front of the desk with 50 mm between their bounding boxes. The desk sits against the back wall. These totals use rounded catalogue dimensions. Allow extra room for a person, chair movement and a walkway.
+
+| Desk | Office chair | Depth with gap | Space left in 1,360 mm | Triangles together |
+| --- | --- | ---: | ---: | ---: |
+| Campaign | Pivot | 1,348 mm | 12 mm | 167,340 |
+| Campaign | Oak kneeling | 1,378 mm | −18 mm | 102,876 |
+| [Standing](https://horrd.com/asset/universal-home-535-collection17-cc0) | Pivot | 1,466 mm | −106 mm | 149,812 |
+| Standing | Oak kneeling | 1,496 mm | −136 mm | 85,348 |
+
+The chair ZIP contains the seats. Download desks separately from [Horrd’s desk setup collection](https://horrd.com/models/desk-setup/). To compare another space, change `available` and `gap` below. Run with Node.js 22 or newer from the repository root. This reads the local chair manifest and fetches only the desk metadata.
+
+```js
+import { readFileSync } from 'node:fs'
+const available = 1360, gap = 50
+const chairs = JSON.parse(readFileSync('manifest.json', 'utf8')).models
+const response = await fetch('https://horrd.com/models/desk-setup/models.json')
+if (!response.ok) throw Error('Desk metadata HTTP ' + response.status)
+const { models } = await response.json()
+for (const name of ['Campaign desk', 'Standing desk']) {
+  const desk = models.find(m => m.name === name)
+  for (const slug of ['pivot', 'oak-kneeling']) {
+    const chair = chairs.find(m => m.slug === slug)
+    const depth = desk.measurementsMm.depth + gap + Math.round(chair.dimensionsMm[1])
+    console.log(name, slug, depth, available - depth, desk.triangles + chair.triangles)
+  }
+}
+```
+
 ## Will two chairs fit on a small balcony?
 
 For a balcony scene, reserve a 1,500 × 1,000 mm rectangle for two identical chairs facing the same way. Leave 120 mm between their bounding boxes and allow 150,000 triangles for the pair. Four of the 20 designs fit those limits in their exported pose.
