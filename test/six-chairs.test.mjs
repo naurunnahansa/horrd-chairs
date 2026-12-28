@@ -42,3 +42,19 @@ test('the longer blue shell layout is the first whole millimetre that fits', () 
   assert.equal(plan.margin, 0.4)
   assert.equal(layout(model, { ...plan.settings, length: plan.settings.length - 1 }).perRow, 2)
 })
+
+test('six-seat triangle budget and the four-seat alternative match both planner links', () => {
+  const section = text.split('## Can six chairs stay under')[1].split('## Use the models')[0]
+  const plans = Array.from(section.matchAll(/\[Six [^\]]+\]\(([^)]+)\)/g), m => readPlan(m[1]))
+  const [cafe, cove] = plans
+  assert.deepEqual(plans.map(x => x.model.slug), ['folding-cafe', 'cove-walnut'])
+  assert.deepEqual(cafe.plan.size, [1500, 2007.28])
+  assert.deepEqual(cove.plan.size, [2601.76, 1951.76])
+  assert.equal(cove.plan.hasEnds, true)
+  const wider = layout(cafe.model, { ...cafe.plan.settings, gap: 100 })
+  assert.equal(wider.seats.length, 4)
+  assert.equal(3 * cafe.model.dimensionsMm[0] + 200, 1520)
+  const counts = [...plans, { model: cafe.model, plan: wider }].map(x => x.model.triangles * x.plan.seats.length)
+  assert.deepEqual(counts, [341208, 228768, 227472])
+  for (const n of [...counts, 2700 - cove.plan.size[0]]) assert.ok(section.includes(n.toLocaleString('en-US')))
+})
